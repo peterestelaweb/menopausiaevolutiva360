@@ -105,7 +105,8 @@ jobs:
           curl --fail --silent --show-error --head \
             --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
             http://menopausiaevolutiva360.com/ \
-            | grep -E -i '^location: https://menopausiaevolutiva360\.com/?\r?$'
+            | tr -d '\r' \
+            | grep -E -i '^location: https://menopausiaevolutiva360\.com/?$'
 
       - name: Check public DNS and HTTPS
         run: |
