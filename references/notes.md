@@ -2,9 +2,9 @@
 
 - `layout.png`: composición editorial original creada para esta v2. Conserva una columna de lectura clara y un bloque visual de descanso; sustituir sus textos de maqueta por HTML accesible.
 - `motif.png`: horizonte solar original. Usarlo como detalle gráfico modular detrás del hero o entre secciones, nunca como iconografía clínica.
-- `palette.png`: marfil `#F7F0E7`, granate `#6B1E32`, arcilla `#D77A56`, sol `#F2C35D`, tinta `#31211D` y piedra `#B6A398`. Evitar rosa, violeta, neón y gradientes de suplemento.
+- `palette.png`: la dirección final recupera el granate `#7A1741`, el granate profundo `#560C2D`, el blush `#F8E6EC` y el rosa mineral `#D27A98` de la v1. Conserva el amarillo solar `#F2C35D` de la v2 como acento, no como color dominante. Evitar rosa frío o clínico, violeta, neón y gradientes de suplemento.
 - **Fuente:** referencias creadas internamente; no se ha copiado una composición ni un activo de terceros.
-- **Aprobación:** Mayka confirmó la continuación de esta dirección el 19 de agosto de 2026.
+- **Aprobación:** el 21 de agosto de 2026 se decidió unir la estructura de conversión de la v2 con el color y la presencia real de Mayka de la v1.
 
 ## Intención
 
@@ -15,7 +15,7 @@ Crear una landing de cohorte que se sienta luminosa, íntima y rigurosa. Debe in
 - Fondo marfil cálido; tinta granate oscuro para lectura y autoridad.
 - Arcilla y amarillo solar como acentos de energía y de hitos del recorrido.
 - Formas sencillas de sol, horizonte y tarjetas editoriales; nunca iconografía médica.
-- Fotografía real de Mayka en un bloque secundario para aportar presencia humana, no como promesa de resultado.
+- Fotografía real de Mayka en el hero y un bloque propio que explique su papel como creadora y anfitriona, no como prueba de resultado ni autoridad clínica.
 - Ritmo de mucho espacio, títulos expresivos y detalles tipográficos funcionales.
 
 ## Anti-referencias
