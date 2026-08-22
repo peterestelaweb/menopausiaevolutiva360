@@ -1,5 +1,16 @@
 RewriteEngine On
 
+# El HTML debe revalidarse siempre. CSS y JavaScript llevan la versión del
+# despliegue en su URL y pueden conservar la caché larga del hosting sin mezclar
+# una página nueva con estilos antiguos.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
 # La URL canónica de la web es HTTPS. La segunda condición evita bucles si el
 # hosting sitúa HTTPS detrás de un proxy que informa X-Forwarded-Proto.
 RewriteCond %{HTTPS} !=on

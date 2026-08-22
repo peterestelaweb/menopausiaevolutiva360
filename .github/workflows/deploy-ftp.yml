@@ -37,6 +37,16 @@ jobs:
           fi
           printf 'deployment_id=%s\n' "$deployment_id" >> "$GITHUB_OUTPUT"
 
+      - name: Version browser assets
+        run: |
+          asset_version="${GITHUB_SHA:0:12}"
+          for html_file in ./*.html; do
+            [ -f "$html_file" ] || continue
+            sed -i "s/__DEPLOY_VERSION__/${asset_version}/g" "$html_file"
+          done
+          grep -F "styles.css?v=${asset_version}" index.html
+          grep -F "app.js?v=${asset_version}" index.html
+
       - name: Validate captive FTPS configuration
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -90,6 +100,8 @@ jobs:
 
       - name: Verify hosting document root
         run: |
+          expected_asset="styles.css?v=${GITHUB_SHA:0:12}"
+          home_file="$(mktemp)"
           curl --fail --silent --show-error --location \
             --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
             https://menopausiaevolutiva360.com/deploy-marker.txt \
@@ -97,8 +109,9 @@ jobs:
           grep -F '${{ github.sha }}' /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
             --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
-            https://menopausiaevolutiva360.com/ \
-            | grep -F '${{ steps.expected.outputs.deployment_id }}'
+            https://menopausiaevolutiva360.com/ > "$home_file"
+          grep -F '${{ steps.expected.outputs.deployment_id }}' "$home_file"
+          grep -F "$expected_asset" "$home_file"
 
       - name: Verify HTTP redirects to HTTPS
         run: |
@@ -118,6 +131,9 @@ jobs:
             https://menopausiaevolutiva360.com/deploy-marker.txt \
             | tee /tmp/public-deploy-marker.txt
           grep -F '${{ github.sha }}' /tmp/public-deploy-marker.txt
+          expected_asset="styles.css?v=${GITHUB_SHA:0:12}"
+          home_file="$(mktemp)"
           curl --fail --silent --show-error --location --compressed \
-            https://menopausiaevolutiva360.com/ \
-            | grep -F '${{ steps.expected.outputs.deployment_id }}'
+            https://menopausiaevolutiva360.com/ > "$home_file"
+          grep -F '${{ steps.expected.outputs.deployment_id }}' "$home_file"
+          grep -F "$expected_asset" "$home_file"
