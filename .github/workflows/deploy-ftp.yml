@@ -27,23 +27,48 @@ jobs:
             '${{ github.run_id }}' \
             "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > deploy-marker.txt
 
-      - name: Restore private hero photograph
-        env:
-          HERO_00: ${{ secrets.HERO_MAYKA_B64_00 }}
-          HERO_01: ${{ secrets.HERO_MAYKA_B64_01 }}
-          HERO_02: ${{ secrets.HERO_MAYKA_B64_02 }}
-          HERO_03: ${{ secrets.HERO_MAYKA_B64_03 }}
-          HERO_04: ${{ secrets.HERO_MAYKA_B64_04 }}
+      - name: Read expected public marker
+        id: expected
         run: |
-          printf '%s' "$HERO_00" > /tmp/hero-mayka.b64
-          printf '%s' "$HERO_01" >> /tmp/hero-mayka.b64
-          printf '%s' "$HERO_02" >> /tmp/hero-mayka.b64
-          printf '%s' "$HERO_03" >> /tmp/hero-mayka.b64
-          printf '%s' "$HERO_04" >> /tmp/hero-mayka.b64
-          base64 --decode /tmp/hero-mayka.b64 > assets/hero-mayka.webp
-          printf '%s  %s\n' \
-            'd550a83a1b07cb10dd2ed70159191c6c369f631d870f876844174a8a0ba142ae' \
-            'assets/hero-mayka.webp' | sha256sum --check
+          deployment_id="$(sed -n 's/.*name="deployment-id" content="\([^"]*\)".*/\1/p' index.html | head -n 1)"
+          if [ -z "$deployment_id" ]; then
+            echo '::error::No se ha encontrado meta name="deployment-id" en index.html.'
+            exit 1
+          fi
+          printf 'deployment_id=%s\n' "$deployment_id" >> "$GITHUB_OUTPUT"
+
+      - name: Version browser assets
+        run: |
+          asset_version="${GITHUB_SHA:0:12}"
+          for html_file in ./*.html; do
+            [ -f "$html_file" ] || continue
+            sed -i "s/__DEPLOY_VERSION__/${asset_version}/g" "$html_file"
+          done
+          grep -F "styles.css?v=${asset_version}" index.html
+          grep -F "app.js?v=${asset_version}" index.html
+
+      - name: Validate captive FTPS configuration
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          missing=0
+          for secret_name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PORT FTP_SERVER_DIR; do
+            if [ -z "${!secret_name}" ]; then
+              echo "::error::Falta el secreto de producción ${secret_name}."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          if [ "$FTP_SERVER_DIR" != "/" ]; then
+            echo '::error::FTP_SERVER_DIR debe ser / para una cuenta FTP cautiva cuya carpeta inicial sea la raíz pública del dominio.'
+            exit 1
+          fi
 
       - name: Deploy to captive FTPS root
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -60,24 +85,41 @@ jobs:
             **/.git*/**
             **/.DS_Store
             **/.github/**
+            **/.agents/**
+            **/.codex/**
+            **/.cinematic-pipeline/**
             **/.impeccable/**
             **/review/**
+            **/docs/**
+            **/references/**
             **/DESIGN.md
             **/PRODUCT.md
             **/*.command
+            **/assets/hero-mockup.png
             **/assets/hero-menopausia-conceptual.webp
 
       - name: Verify hosting document root
         run: |
+          expected_asset="styles.css?v=${GITHUB_SHA:0:12}"
+          home_file="$(mktemp)"
           curl --fail --silent --show-error --location \
-            --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
-            http://menopausiaevolutiva360.com/deploy-marker.txt \
+            --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
+            https://menopausiaevolutiva360.com/deploy-marker.txt \
             | tee /tmp/deploy-marker.txt
           grep -F '${{ github.sha }}' /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
+            --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
+            https://menopausiaevolutiva360.com/ > "$home_file"
+          grep -F '${{ steps.expected.outputs.deployment_id }}' "$home_file"
+          grep -F "$expected_asset" "$home_file"
+
+      - name: Verify HTTP redirects to HTTPS
+        run: |
+          curl --fail --silent --show-error --head \
             --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
             http://menopausiaevolutiva360.com/ \
-            | grep -F 'me360-mayka-v1'
+            | tr -d '\r' \
+            | grep -E -i '^location: https://menopausiaevolutiva360\.com/?$'
 
       - name: Check public DNS and HTTPS
         run: |
@@ -89,6 +131,9 @@ jobs:
             https://menopausiaevolutiva360.com/deploy-marker.txt \
             | tee /tmp/public-deploy-marker.txt
           grep -F '${{ github.sha }}' /tmp/public-deploy-marker.txt
+          expected_asset="styles.css?v=${GITHUB_SHA:0:12}"
+          home_file="$(mktemp)"
           curl --fail --silent --show-error --location --compressed \
-            https://menopausiaevolutiva360.com/ \
-            | grep -F 'me360-mayka-v1'
+            https://menopausiaevolutiva360.com/ > "$home_file"
+          grep -F '${{ steps.expected.outputs.deployment_id }}' "$home_file"
+          grep -F "$expected_asset" "$home_file"

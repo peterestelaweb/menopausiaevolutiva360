@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#F7F0E7"/>
+  <rect x="110" y="110" width="650" height="680" rx="12" fill="#FBF7F0" stroke="#6B1E32" stroke-width="2"/>
+  <rect x="112" y="112" width="646" height="16" rx="8" fill="#E8A85D"/>
+  <text x="170" y="226" font-family="Arial, sans-serif" font-size="24" letter-spacing="3" fill="#6B1E32">COHORTE FUNDADORA · 9 MESES</text>
+  <text x="170" y="326" font-family="Georgia, serif" font-size="76" fill="#31211D">Un lugar para</text>
+  <text x="170" y="414" font-family="Georgia, serif" font-size="76" fill="#31211D">entender la etapa</text>
+  <text x="170" y="502" font-family="Georgia, serif" font-size="76" fill="#31211D">que estás viviendo.</text>
+  <rect x="170" y="578" width="375" height="20" rx="10" fill="#B6A398"/>
+  <rect x="170" y="618" width="310" height="20" rx="10" fill="#D2C4BB"/>
+  <rect x="170" y="692" width="250" height="64" rx="32" fill="#6B1E32"/>
+  <text x="208" y="733" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">VER EL PROGRAMA</text>
+  <rect x="900" y="110" width="590" height="680" rx="12" fill="#D77A56"/>
+  <circle cx="1195" cy="355" r="182" fill="#F2C35D"/>
+  <path d="M900 580C1020 500 1100 666 1220 585C1320 520 1410 590 1490 532V790H900Z" fill="#6B1E32"/>
+  <path d="M900 646C1020 566 1110 729 1220 650C1340 570 1410 667 1490 600V790H900Z" fill="#9E4050"/>
+  <text x="952" y="728" font-family="Arial, sans-serif" font-size="25" fill="#FFFFFF">CLARIDAD · HÁBITOS · COMUNIDAD</text>
+</svg>

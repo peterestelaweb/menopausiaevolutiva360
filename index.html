@@ -1,297 +1,153 @@
-<!--
-THESIS: Una conversación adulta y clara sobre la menopausia, presentada con la estructura editorial familiar que la usuaria eligió deliberadamente.
-OWN-WORLD: Blush mate, clarete profundo y rosa mineral; fotografía cotidiana, superficies rectangulares, reglas finas y tipografía sans serena.
-STORY: La visitante se reconoce, comprende que cada experiencia es distinta, explora cuatro facetas conectadas y conoce los límites responsables del acompañamiento.
-FIRST VIEWPORT: Navegación clarete; fotografía real de Mayka al 60 % a la izquierda; panel blush con titular, explicación y CTA a la derecha; franja 360 asomando debajo.
-FORM: Category standard, canon elegido por la usuaria; composición B “Escena humana”; staging de retrato protagonista; seed fde1da36.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
--->
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Menopausia Evolutiva 360: información clara, hábitos posibles y acompañamiento humano para comprender esta etapa."
-    />
-    <meta name="theme-color" content="#7a1741" />
-    <meta name="deployment-id" content="me360-mayka-v1" />
-    <title>Menopausia Evolutiva 360</title>
+    <meta name="description" content="Menopausia Evolutiva 360 con Mayka Centeno: nueve meses para comprender esta etapa, explorar hábitos posibles y compartir el camino en comunidad." />
+    <meta name="theme-color" content="#6b1e32" />
+    <meta name="deployment-id" content="me360-cohorte-v2-review" />
+    <link rel="canonical" href="https://menopausiaevolutiva360.com/" />
+    <meta property="og:title" content="Menopausia Evolutiva 360 · Primera edición" />
+    <meta property="og:description" content="Nueve meses de educación, hábitos posibles y comunidad moderada, con Mayka Centeno como anfitriona del recorrido." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://menopausiaevolutiva360.com/" />
+    <title>Menopausia Evolutiva 360 · Primera edición</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=__DEPLOY_VERSION__" />
+    <script src="app.js?v=__DEPLOY_VERSION__" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
     <header class="site-header" id="inicio">
-      <a class="brand" href="#inicio" aria-label="Menopausia Evolutiva 360, inicio">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 41V19" />
-          <path d="M24 23C15 23 9 18 9 10c9 0 15 5 15 13Z" />
-          <path d="M24 23c9 0 15-5 15-13-9 0-15 5-15 13Z" />
-          <path d="M24 34c-7 0-12-4-12-10 7 0 12 4 12 10Z" />
-          <path d="M24 34c7 0 12-4 12-10-7 0-12 4-12 10Z" />
-        </svg>
-        <span class="brand-text">
-          <span>Menopausia</span>
-          <span>Evolutiva 360</span>
-        </span>
-        <span class="provisional">Identidad provisional</span>
-      </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-      >
-        <span class="sr-only">Abrir navegación</span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-
+      <a class="brand" href="#inicio" aria-label="Menopausia Evolutiva 360 con Mayka Centeno, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-copy"><span>Menopausia<br />Evolutiva 360</span><small>con Mayka Centeno</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Abrir navegación</span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
-        <a href="#enfoque">Enfoque</a>
-        <a href="#mirada-360">Una mirada 360</a>
-        <a href="#acompanamiento">Acompañamiento</a>
+        <a href="#programa">El programa</a><a href="#mayka">Mayka</a><a href="#experiencia">La experiencia</a><a href="#preguntas">Preguntas</a><a class="nav-cta" href="#masterclass">Masterclass</a>
       </nav>
     </header>
 
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-media">
-          <img
-            src="assets/hero-mayka.webp"
-            alt="Mayka en la entrada de su autocaravana, apoyada sobre un columpio de madera"
-            width="1536"
-            height="2048"
-            fetchpriority="high"
-          />
-          <p class="image-note">Mayka · fotografía real</p>
-        </div>
-
         <div class="hero-copy">
-          <div class="hero-lockup" aria-label="Menopausia Evolutiva 360, identidad provisional">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M24 41V19" />
-              <path d="M24 23C15 23 9 18 9 10c9 0 15 5 15 13Z" />
-              <path d="M24 23c9 0 15-5 15-13-9 0-15 5-15 13Z" />
-              <path d="M24 34c-7 0-12-4-12-10 7 0 12 4 12 10Z" />
-              <path d="M24 34c7 0 12-4 12-10-7 0-12 4-12 10Z" />
-            </svg>
-            <span>Menopausia<br />Evolutiva 360</span>
-            <small>Marca provisional</small>
-          </div>
           <h1 id="hero-title">Entender tu etapa cambia la forma de vivirla.</h1>
-          <p>
-            Información clara, hábitos posibles y acompañamiento humano para transitar
-            esta etapa con más criterio y menos soledad.
-          </p>
-          <a class="button button-primary" href="#enfoque">
-            Descubrir el enfoque
-            <span aria-hidden="true">↓</span>
-          </a>
+          <p class="hero-host"><a href="#mayka">Con Mayka Centeno</a> como creadora y anfitriona del recorrido.</p>
+          <p class="hero-lede">Información clara, hábitos posibles y una comunidad pequeña para transitar la perimenopausia o la menopausia con más contexto, criterio y menos soledad.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#masterclass">Conocer la masterclass <span aria-hidden="true">↓</span></a><a class="text-link" href="#programa">Ver cómo es el programa <span aria-hidden="true">↗</span></a></div>
+          <dl class="hero-facts" aria-label="Datos principales del programa"><div><dt>9</dt><dd>meses de recorrido</dd></div><div><dt>12–15</dt><dd>mujeres por grupo</dd></div><div><dt>900 €</dt><dd>pago único</dd></div></dl>
         </div>
+        <figure class="hero-portrait"><img src="assets/hero-mayka.webp" alt="Mayka Centeno en la entrada de su autocaravana, apoyada sobre un columpio de madera" width="1536" height="2048" fetchpriority="high" /><figcaption><strong>Mayka Centeno</strong><span>Creadora y anfitriona de Menopausia Evolutiva 360</span></figcaption></figure>
       </section>
 
-      <section class="pillar-strip" aria-labelledby="pillars-title">
-        <h2 id="pillars-title">Una mirada 360</h2>
-        <a href="#facet-comprender">
-          <span class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M5 7h8c3 0 5 2 5 5v14c0-3-2-5-5-5H5V7Z"/><path d="M27 7h-8c-3 0-5 2-5 5"/></svg>
-          </span>
-          <span class="pillar-label"><span>Comprender</span><span class="pillar-rule" aria-hidden="true"></span></span>
-        </a>
-        <a href="#facet-observar">
-          <span class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="3"/></svg>
-          </span>
-          <span class="pillar-label"><span>Observar</span><span class="pillar-rule" aria-hidden="true"></span></span>
-        </a>
-        <a href="#facet-cuidarte">
-          <span class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M16 27V15"/><path d="M16 16c-6 0-9-4-9-9 6 0 9 4 9 9Z"/><path d="M16 19c6 0 9-4 9-9-6 0-9 4-9 9Z"/></svg>
-          </span>
-          <span class="pillar-label"><span>Cuidarte</span><span class="pillar-rule" aria-hidden="true"></span></span>
-        </a>
-        <a href="#facet-acompanada">
-          <span class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 27c0-6 3-10 8-10s8 4 8 10"/><path d="M18 19c1-2 3-3 5-3 4 0 6 4 6 9"/></svg>
-          </span>
-          <span class="pillar-label"><span>Acompañada</span><span class="pillar-rule" aria-hidden="true"></span></span>
-        </a>
-      </section>
+      <section class="intro-band" aria-label="Principio del programa"><p>La información ayuda. La conversación honesta sostiene. Ninguna de las dos sustituye la atención sanitaria cuando hace falta.</p></section>
 
-      <section class="recognition" id="enfoque" aria-labelledby="recognition-title">
-        <div class="section-heading">
-          <h2 id="recognition-title">No tienes que encajar en una lista para que lo que vives importe.</h2>
-        </div>
-        <div class="recognition-copy">
-          <p class="large-copy">
-            La menopausia es una etapa natural, pero no existe una única forma de
-            atravesarla. Algunas mujeres apenas notan cambios; para otras, pueden afectar
-            al descanso, el ánimo o la vida diaria.
-          </p>
-          <p>
-            Menopausia Evolutiva 360 nace como una propuesta de educación y
-            acompañamiento: poner contexto, observar sin juzgar y encontrar pasos que
-            puedan convivir con una vida real.
-          </p>
-          <p class="source-note">
-            El contenido de esta maqueta sigue el enfoque informativo de la
-            <a href="https://hablemosdelamenopausia.es/" target="_blank" rel="noreferrer">campaña del Ministerio de Sanidad</a>
-            y la
-            <a href="https://www.who.int/news-room/fact-sheets/detail/menopause" target="_blank" rel="noreferrer">ficha sobre menopausia de la OMS</a>.
-          </p>
-        </div>
-      </section>
-
-      <section class="facets" id="mirada-360" aria-labelledby="facets-title">
-        <div class="facets-intro">
-          <h2 id="facets-title">Mirar el conjunto cambia la conversación.</h2>
-          <p>
-            Cuatro facetas conectadas para ordenar lo que estás viviendo sin convertirlo
-            en un test ni en un diagnóstico.
-          </p>
-        </div>
-
-        <div class="facet-explorer">
-          <div class="facet-tabs" role="tablist" aria-label="Facetas del enfoque 360">
-            <button
-              class="facet-tab is-active"
-              id="facet-comprender"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="facet-panel"
-              data-facet="comprender"
-            >
-              <span>Comprender</span>
-              <span aria-hidden="true">01</span>
-            </button>
-            <button
-              class="facet-tab"
-              id="facet-observar"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="facet-panel"
-              data-facet="observar"
-              tabindex="-1"
-            >
-              <span>Observar</span>
-              <span aria-hidden="true">02</span>
-            </button>
-            <button
-              class="facet-tab"
-              id="facet-cuidarte"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="facet-panel"
-              data-facet="cuidarte"
-              tabindex="-1"
-            >
-              <span>Cuidarte</span>
-              <span aria-hidden="true">03</span>
-            </button>
-            <button
-              class="facet-tab"
-              id="facet-acompanada"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="facet-panel"
-              data-facet="acompanada"
-              tabindex="-1"
-            >
-              <span>Acompañada</span>
-              <span aria-hidden="true">04</span>
-            </button>
+      <section class="mayka-section" id="mayka" aria-labelledby="mayka-title">
+        <div class="mayka-inner">
+          <h2 id="mayka-title">Mayka Centeno, la voz que da continuidad al programa.</h2>
+          <div class="mayka-copy">
+            <p class="large-copy">Menopausia Evolutiva 360 nace con Mayka como creadora y anfitriona de un recorrido cercano, adulto y sin exigencias de perfección.</p>
+            <p>Mayka acompañará el ritmo del grupo, abrirá las conversaciones, cuidará la experiencia de la comunidad y coordinará las sesiones con profesionales acreditadas. Así, el programa mantiene una voz reconocible de principio a fin.</p>
+            <p class="mayka-boundary"><strong>Su papel es educativo y comunitario.</strong> No realizará diagnósticos, tratamientos ni atención clínica individual; cuando una necesidad lo requiera, se orientará hacia profesionales sanitarios o de salud mental cualificados.</p>
           </div>
-
-          <article
-            class="facet-panel"
-            id="facet-panel"
-            role="tabpanel"
-            aria-labelledby="facet-comprender"
-            tabindex="0"
-          >
-            <p class="facet-counter" aria-hidden="true">01 / 04</p>
-            <h3>Lo que notas merece contexto.</h3>
-            <p>
-              Diferenciar información fiable, experiencia personal y señales que conviene
-              consultar ayuda a tomar decisiones con más calma.
-            </p>
-          </article>
         </div>
       </section>
 
-      <section class="boundaries" id="acompanamiento" aria-labelledby="boundaries-title">
-        <div>
-          <h2 id="boundaries-title">Acompañar también es poner límites claros.</h2>
-        </div>
-        <div class="boundary-list">
-          <div>
-            <h3>Lo que sí</h3>
-            <p>Educación clara, reflexión personal, hábitos realistas y conversación sin juicios.</p>
-          </div>
-          <div>
-            <h3>Lo que no</h3>
-            <p>Diagnosticar, tratar, prometer resultados o sustituir una consulta sanitaria.</p>
-          </div>
-          <p class="medical-note">
-            Si tienes un sangrado que te preocupa, síntomas que alteran tu calidad de vida o
-            dudas sobre tratamientos, consulta con tu médico/a de familia, matrona u otro
-            profesional sanitario cualificado.
-          </p>
+      <section class="section fit-section" id="programa" aria-labelledby="fit-title">
+        <div class="section-label"><span>01</span> El programa</div>
+        <div class="two-column-heading"><h2 id="fit-title">No es un curso para hacerlo todo bien.</h2><div><p class="large-copy">Es un grupo reducido para ordenar información, experimentar hábitos realistas y sentirte acompañada durante nueve meses.</p><p>Está pensada para mujeres de 43 a 60 años que viven en España y quieren participar activamente en un espacio grupal, respetuoso y sin exigencias de perfección.</p></div></div>
+        <div class="fit-cards">
+          <article><p class="card-number">Para ti si…</p><h3>Quieres comprender sin sentir que todo depende de ti.</h3><p>Te apetece una estructura amable, conversación con otras mujeres y contenidos que puedas llevar a una semana normal.</p></article>
+          <article class="contrast-card"><p class="card-number">No es para…</p><h3>Resolver una situación clínica individual.</h3><p>No sustituye una consulta médica, psicoterapia, diagnóstico, pauta de tratamiento ni interpretación de analíticas.</p></article>
+          <article><p class="card-number">Nuestro acuerdo</p><h3>Rigor sin dramatizar. Cercanía sin invadir.</h3><p>Compartimos educación y herramientas de reflexión. Las necesidades individuales se derivan a los profesionales adecuados.</p></article>
         </div>
       </section>
 
-      <section class="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Preguntas que esta primera página sí puede responder.</h2>
+      <section class="section method-section" aria-labelledby="method-title">
+        <div class="section-label"><span>02</span> Una mirada completa</div>
+        <div class="method-header"><h2 id="method-title">Cuatro conversaciones que se conectan.</h2><p>Sin convertir tu experiencia en un test. Sin pedirte que compartas información sanitaria para pertenecer.</p></div>
+        <div class="method-grid">
+          <article><span>01</span><h3>Comprender</h3><p>Información clara para poner palabras y contexto a esta etapa, distinguiendo educación, experiencia y atención clínica.</p></article>
+          <article><span>02</span><h3>Habitar tus hábitos</h3><p>Alimentación, descanso, movimiento y autocuidado desde lo que cabe en la vida cotidiana, no desde una rutina ideal.</p></article>
+          <article><span>03</span><h3>Bienestar emocional</h3><p>Psicoeducación grupal sobre cambios, relaciones, trabajo e identidad, dentro de un espacio que no ofrece terapia ni atención de crisis.</p></article>
+          <article><span>04</span><h3>Comunidad</h3><p>Un grupo reducido y moderado para conversar, aprender y sostener el ritmo entre encuentros.</p></article>
+        </div>
+      </section>
+
+      <section class="section calendar-section" id="experiencia" aria-labelledby="calendar-title">
+        <div class="section-label"><span>03</span> Nueve meses, tres tramos</div>
+        <div class="calendar-heading"><h2 id="calendar-title">Un proceso con tiempo para integrar.</h2><p>No prometemos un cambio medible ni igual para todas. Ofrecemos un recorrido para ganar contexto, probar y elegir qué te sirve.</p></div>
+        <ol class="calendar-list">
+          <li><p class="calendar-months">Meses 1–3</p><h3>Nombrar y orientarte</h3><p>Base informativa, expectativas realistas y primeras prácticas de observación y autocuidado.</p></li>
+          <li><p class="calendar-months">Meses 4–6</p><h3>Practicar lo posible</h3><p>Hábitos cotidianos, micronutrición con criterio, descanso, movimiento y conversaciones que importan.</p></li>
+          <li><p class="calendar-months">Meses 7–9</p><h3>Integrar y continuar</h3><p>Revisión de aprendizajes, red de apoyo y una forma personal de seguir cuidándote al terminar el programa.</p></li>
+        </ol>
+      </section>
+
+      <section class="section rhythm-section" aria-labelledby="rhythm-title">
+        <div><div class="section-label"><span>04</span> El ritmo del programa</div><h2 id="rhythm-title">Una cita semanal. Una experta al mes. Espacio entre medias.</h2></div>
+        <div class="rhythm-list">
+          <article><span class="rhythm-icon">↗</span><div><h3>Directo semanal</h3><p>Encuentro grupal para contenidos, reflexión y preguntas dentro del alcance educativo del programa.</p></div></article>
+          <article><span class="rhythm-icon">✦</span><div><h3>Experta acreditada mensual</h3><p>Una sesión temática con profesional verificada. La agenda se publicará antes de confirmar plazas.</p></div></article>
+          <article><span class="rhythm-icon">□</span><div><h3>Biblioteca grabada</h3><p>Recursos y grabaciones para recuperar lo trabajado a tu ritmo, sin obligación de estar siempre conectada.</p></div></article>
+          <article><span class="rhythm-icon">◎</span><div><h3>Comunidad moderada</h3><p>Skool privado, reglas claras y una vía de reporte. No se permiten diagnósticos ni consejos médicos entre participantes.</p></div></article>
+        </div>
+      </section>
+
+      <section class="section nutrition-section" aria-labelledby="nutrition-title">
+        <div class="nutrition-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nutrition-copy"><p class="eyebrow"><span></span> Micronutrición con criterio</p><h2 id="nutrition-title">Alimentación y micronutrición, sin presión de compra.</h2><p>Hablaremos de alimentación y micronutrición como educación basada en evidencia: cómo leer información, hacer preguntas y tomar decisiones informadas con tus profesionales de referencia.</p><ul class="check-list"><li>Los complementos no son condición de entrada.</li><li>No se venden dentro del programa ni se presentan como solución terapéutica.</li><li>Cualquier revisión de producto será opcional, independiente y con conflictos de interés declarados.</li></ul></div>
+      </section>
+
+      <section class="section journey-section" id="masterclass" aria-labelledby="journey-title">
+        <div class="section-label"><span>05</span> Cómo puedes llegar</div><h2 id="journey-title">Un recorrido claro, paso a paso.</h2>
+        <ol class="journey-list">
+          <li><span>1</span><div><p class="journey-label">Instagram</p><h3>Reto de 14 días</h3><p>Una primera conversación abierta para poner el tema sobre la mesa y descubrir si este enfoque te encaja.</p></div></li>
+          <li><span>2</span><div><p class="journey-label">En directo</p><h3>Masterclass abierta</h3><p>Presentaremos el método, los límites y el funcionamiento del grupo antes de que tomes ninguna decisión.</p></div></li>
+          <li><span>3</span><div><p class="journey-label">Solicitud breve</p><h3>Tu interés, sin historia clínica</h3><p>Solo pediremos los datos necesarios para responderte. No solicitamos síntomas, diagnósticos, analíticas ni tratamientos.</p></div></li>
+          <li><span>4</span><div><p class="journey-label">Acceso</p><h3>Pago externo y Skool privado</h3><p>Tras la aceptación humana de la plaza recibirás el enlace de pago. El acceso a la comunidad se activa manualmente.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="section price-section" aria-labelledby="price-title">
+        <div class="price-card"><p class="eyebrow"><span></span> Primera edición</p><h2 id="price-title">900 €</h2><p class="price-subtitle">Pago único para los nueve meses de programa.</p><ul><li>Directo grupal semanal</li><li>Una sesión mensual con experta acreditada</li><li>Biblioteca de contenidos y grabaciones</li><li>Comunidad privada moderada</li></ul><a class="button button-light" href="#solicitud">Quiero solicitar información <span aria-hidden="true">↓</span></a></div>
+        <div class="price-notes"><h3>Lo que el precio no incluye</h3><p>Consultas médicas, psicoterapia individual, diagnóstico, planes nutricionales clínicos personalizados, complementos ni atención de urgencias.</p><p>El enlace de pago externo se compartirá solo después de revisar la solicitud y confirmar una plaza. Antes de pagar verás las condiciones completas.</p></div>
+      </section>
+
+      <section class="section experts-section" aria-labelledby="experts-title">
+        <div class="section-label"><span>06</span> Voces invitadas</div>
+        <div class="experts-heading"><h2 id="experts-title">La experiencia importa. Las credenciales también.</h2><p>La programación se anunciará antes de abrir las plazas. Cada experta se presentará con su titulación, alcance de intervención y cualquier conflicto de interés relevante.</p></div>
+        <div class="expert-roles">
+          <article><span>●</span><h3>Salud y transición menopáusica</h3><p>Educación general y orientación sobre cuándo consultar.</p></article>
+          <article><span>●</span><h3>Nutrición y alimentación</h3><p>Hábitos alimentarios y lectura crítica de información.</p></article>
+          <article><span>●</span><h3>Bienestar emocional</h3><p>Psicoeducación de grupo, no intervención terapéutica individual.</p></article>
+          <article><span>●</span><h3>Movimiento y vida cotidiana</h3><p>Enfoques educativos adaptables a diferentes realidades.</p></article>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="preguntas" aria-labelledby="faq-title">
+        <div class="section-label"><span>07</span> Preguntas claras</div><h2 id="faq-title">Antes de decidir, puedes saber esto.</h2>
         <div class="faq-list">
-          <details>
-            <summary>¿Es un servicio sanitario?</summary>
-            <p>
-              No en esta versión de prueba. La propuesta se presenta como educación y
-              acompañamiento. El alcance profesional deberá confirmarse antes de publicar.
-            </p>
-          </details>
-          <details>
-            <summary>¿Ya puedo apuntarme?</summary>
-            <p>
-              Todavía no. El dominio está reservado, pero no hemos activado formularios,
-              pagos, WhatsApp ni una lista de espera.
-            </p>
-          </details>
-          <details>
-            <summary>¿La fotografía es real?</summary>
-            <p>
-              Sí. La fotografía muestra a Mayka en un momento cotidiano y sustituye la
-              imagen conceptual utilizada en la primera maqueta.
-            </p>
-          </details>
+          <details><summary>¿Es un servicio sanitario?</summary><p>No; es un programa grupal de educación, hábitos, bienestar emocional y comunidad. No diagnostica, trata ni sustituye la atención de profesionales sanitarios.</p></details>
+          <details><summary>¿Habrá apoyo psicológico?</summary><p>Habrá espacios de bienestar emocional y psicoeducación grupal. No ofrecemos psicoterapia, atención de crisis ni apoyo psicológico clínico individual.</p></details>
+          <details><summary>¿Tengo que tomar complementos?</summary><p>No: los complementos no son condición de entrada ni se venden dentro del programa. La micronutrición se aborda como educación; las decisiones individuales corresponden a ti y a tus profesionales de referencia.</p></details>
+          <details><summary>¿Qué ocurre si necesito ayuda individual?</summary><p>Te orientaremos a consultar con un profesional sanitario o de salud mental adecuado. Ante una urgencia o peligro inmediato, contacta con emergencias/112.</p></details>
+          <details><summary>¿Por qué hay tan pocas plazas?</summary><p>Para que el grupo conserve conversación, moderación y seguimiento de la experiencia comunitaria. Este grupo tendrá entre 12 y 15 participantes.</p></details>
         </div>
       </section>
 
-      <section class="closing" aria-labelledby="closing-title">
-        <div>
-          <h2 id="closing-title">Empezar por entender ya es cambiar la forma de vivir esta etapa.</h2>
-          <p>
-            Esta es una maqueta inicial de menopausiaevolutiva360.com. El siguiente paso será
-            definir quién acompaña, qué incluye la propuesta y cómo se podrá participar.
-          </p>
-        </div>
-        <a class="button button-light" href="#mirada-360">Volver a la mirada 360 <span aria-hidden="true">↑</span></a>
+      <section class="application-section" id="solicitud" aria-labelledby="application-title">
+        <div class="application-copy"><p class="eyebrow"><span></span> Siguiente paso</p><h2 id="application-title">Cuando la masterclass abra, podrás pedir información sobre tu plaza.</h2><p>La solicitud está diseñada para no recoger información de salud. No escribas síntomas, diagnósticos, medicación, analíticas ni tratamientos.</p><p class="small-note">Esta vista envía una solicitud de prueba a <b>info@menopausiaevolutiva360.com</b>. Usa solo datos ficticios hasta finalizar responsable legal, privacidad y condiciones de contratación.</p></div>
+        <form class="application-form" data-application-form action="contacto.php" method="post">
+          <div class="form-row"><label for="name">Tu nombre <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="form-row"><label for="email">Tu email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="form-row"><label for="interest">¿Qué te apetece explorar? <span aria-hidden="true">*</span></label><select id="interest" name="interest" required><option value="">Elige una opción</option><option value="masterclass">Recibir la fecha de la masterclass</option><option value="programa">Recibir información sobre el programa de 9 meses</option></select></div>
+          <div class="form-row"><label for="age-range">¿En qué franja de edad estás? <span class="optional">Opcional</span></label><select id="age-range" name="age_range"><option value="">Prefiero no responder</option><option value="43-47">43–47 años</option><option value="48-52">48–52 años</option><option value="53-57">53–57 años</option><option value="58-60">58–60 años</option></select></div>
+          <div class="form-row"><label for="expectations">¿Qué te ha llamado la atención de este enfoque y qué te gustaría encontrar? <span class="optional">Opcional</span></label><textarea id="expectations" name="expectations" rows="4" maxlength="400" aria-describedby="expectations-help" placeholder="Por ejemplo: más claridad, hábitos posibles o una comunidad con la que conversar."></textarea><p class="field-hint" id="expectations-help">No incluyas síntomas, diagnósticos, medicación, analíticas ni otros datos de salud.</p></div>
+          <fieldset><legend>Antes de continuar</legend><label class="check-row"><input type="checkbox" name="terms" value="accepted" required /><span>He leído las <a href="condiciones.html">condiciones de participación</a> y la <a href="privacidad.html">información de privacidad</a>. <b aria-hidden="true">*</b></span></label><label class="check-row"><input type="checkbox" name="marketing" value="accepted" /><span>Quiero recibir comunicaciones sobre la masterclass y futuras ediciones. Es opcional.</span></label></fieldset>
+          <button class="button button-primary" type="submit">Enviar solicitud de prueba <span aria-hidden="true">→</span></button><p class="form-status" aria-live="polite"></p>
+        </form>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>Menopausia Evolutiva 360 · Prototipo local · 2026</p>
-      <p>Contenido educativo. No sustituye el consejo de un profesional sanitario.</p>
-    </footer>
+    <footer class="site-footer"><div><a class="brand footer-brand" href="#inicio"><span>Menopausia<br />Evolutiva 360</span><small>con Mayka Centeno</small></a><p>Educación, hábitos posibles y comunidad. No sustituye atención sanitaria.</p></div><nav aria-label="Información legal y de comunidad"><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a><a href="codigo-comunidad.html">Código de comunidad</a><a href="derivacion.html">Criterios de derivación</a></nav><p class="footer-note">V2 de revisión · El nombre, responsable legal y proveedores deben validarse antes de activar inscripciones.</p></footer>
   </body>
 </html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#F7F0E7"/>
+  <rect x="96" y="120" width="336" height="248" rx="24" fill="#F7F0E7" stroke="#31211D" stroke-width="6"/>
+  <rect x="432" y="120" width="336" height="248" rx="24" fill="#6B1E32"/>
+  <rect x="768" y="120" width="336" height="248" rx="24" fill="#D77A56"/>
+  <rect x="96" y="430" width="336" height="248" rx="24" fill="#F2C35D"/>
+  <rect x="432" y="430" width="336" height="248" rx="24" fill="#31211D"/>
+  <rect x="768" y="430" width="336" height="248" rx="24" fill="#B6A398"/>
+  <g font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#31211D">
+    <text x="96" y="724">MARFIL</text><text x="432" y="724">GRANATE</text><text x="768" y="724">ARCILLA · SOL · TINTA</text>
+  </g>
+</svg>
