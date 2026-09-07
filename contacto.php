@@ -10,10 +10,6 @@ function return_to_form(string $status): never
     exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    return_to_form('error');
-}
-
 session_name('me360_form');
 session_set_cookie_params([
     'httponly' => true,
@@ -21,6 +17,32 @@ session_set_cookie_params([
     'samesite' => 'Lax',
 ]);
 session_start();
+
+header('Cache-Control: no-store');
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($_GET['action'] ?? '') === 'token') {
+    $_SESSION['form_token'] = bin2hex(random_bytes(32));
+    $_SESSION['form_started_at'] = time();
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode(['token' => $_SESSION['form_token']]);
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    return_to_form('error');
+}
+// Reject malformed fields before passing them to string functions.
+foreach ($_POST as $value) {
+    if (!is_string($value)) {
+        return_to_form('error');
+    }
+}
+$token = $_POST['form_token'] ?? '';
+$elapsed = time() - (int) ($_SESSION['form_started_at'] ?? 0);
+if ($token === '' || !hash_equals($_SESSION['form_token'] ?? '', $token) || $elapsed > 7200) {
+    return_to_form('expired');
+}
+if (trim($_POST['website'] ?? '') !== '' || $elapsed < 3) {
+    return_to_form('error');
+}
 
 $last_sent = (int) ($_SESSION['last_sent_at'] ?? 0);
 if ($last_sent > time() - 60) {
@@ -59,6 +81,38 @@ if (
 ) {
     return_to_form('error');
 }
+
+// Shared, locked rate limit survives new browser sessions. Store only hashed
+// connection addresses outside the document root, pruning after 15 minutes.
+$limit_path = sys_get_temp_dir() . '/me360-' . hash('sha256', __DIR__) . '-limits.json';
+$previous_umask = umask(0077);
+$limit_file = fopen($limit_path, 'c+');
+umask($previous_umask);
+if (!$limit_file || !flock($limit_file, LOCK_EX)) {
+    return_to_form('error');
+}
+$records = json_decode(stream_get_contents($limit_file), true) ?: [];
+$now = time();
+foreach ($records as $key => $times) {
+    $records[$key] = array_values(array_filter($times, static fn($t) => $t > $now - 900));
+    if (!$records[$key]) unset($records[$key]);
+}
+$address_key = hash('sha256', __DIR__ . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+$attempts = $records[$address_key] ?? [];
+if (count($attempts) >= 3 || count($records) >= 10000) {
+    flock($limit_file, LOCK_UN);
+    fclose($limit_file);
+    return_to_form('rate_limited');
+}
+$records[$address_key][] = $now;
+$encoded = json_encode($records);
+rewind($limit_file);
+$stored = ftruncate($limit_file, 0) && fwrite($limit_file, $encoded) === strlen($encoded) && fflush($limit_file);
+flock($limit_file, LOCK_UN);
+fclose($limit_file);
+if (!$stored) return_to_form('error');
+// A token can produce at most one mail, even when a POST is replayed.
+unset($_SESSION['form_token'], $_SESSION['form_started_at']);
 
 $safe_email = str_replace(["\r", "\n"], '', $email);
 $message = implode("\n", [

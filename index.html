@@ -136,7 +136,10 @@
 
       <section class="application-section" id="solicitud" aria-labelledby="application-title">
         <div class="application-copy"><p class="eyebrow"><span></span> Siguiente paso</p><h2 id="application-title">Cuando la masterclass abra, podrás pedir información sobre tu plaza.</h2><p>La solicitud está diseñada para no recoger información de salud. No escribas síntomas, diagnósticos, medicación, analíticas ni tratamientos.</p><p class="small-note">Esta vista envía una solicitud de prueba a <b>info@menopausiaevolutiva360.com</b>. Usa solo datos ficticios hasta finalizar responsable legal, privacidad y condiciones de contratación.</p></div>
-        <form class="application-form" data-application-form action="contacto.php" method="post">
+        <form class="application-form" data-application-form data-antispam="session-v1" action="contacto.php" method="post">
+          <input type="hidden" name="form_token" value="" />
+          <div hidden aria-hidden="true"><label for="website">Deja este campo vacío</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <noscript><p>Activa JavaScript para enviar el formulario o escribe a info@menopausiaevolutiva360.com.</p></noscript>
           <div class="form-row"><label for="name">Tu nombre <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required /></div>
           <div class="form-row"><label for="email">Tu email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
           <div class="form-row"><label for="interest">¿Qué te apetece explorar? <span aria-hidden="true">*</span></label><select id="interest" name="interest" required><option value="">Elige una opción</option><option value="masterclass">Recibir la fecha de la masterclass</option><option value="programa">Recibir información sobre el programa de 9 meses</option></select></div>
