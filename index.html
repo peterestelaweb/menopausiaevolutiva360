@@ -36,6 +36,16 @@
           <p class="hero-lede">Información clara, hábitos posibles y una comunidad pequeña para transitar la perimenopausia o la menopausia con más contexto, criterio y menos soledad.</p>
           <div class="hero-actions"><a class="button button-primary" href="#masterclass">Conocer la masterclass <span aria-hidden="true">↓</span></a><a class="text-link" href="#programa">Ver cómo es el programa <span aria-hidden="true">↗</span></a></div>
           <dl class="hero-facts" aria-label="Datos principales del programa"><div><dt>9</dt><dd>meses de recorrido</dd></div><div><dt>12–15</dt><dd>mujeres por grupo</dd></div><div><dt>900 €</dt><dd>pago único</dd></div></dl>
+    <button class="voice-launch" id="voice-launch" aria-expanded="false" aria-controls="voice-panel">Habla con el asistente</button>
+    <section class="voice-panel" id="voice-panel" aria-labelledby="voice-title" hidden>
+      <div class="voice-heading"><h2 id="voice-title">¿Hablamos del programa?</h2><button class="voice-close" id="voice-close" aria-label="Cerrar asistente">×</button></div>
+      <p>Pregunta por el contenido, el formato o cómo contactar con Mayka.</p>
+      <p class="voice-meta">Asistente de IA · Prueba de hasta 2 minutos. Al iniciar, tu voz se envía a Ultravox para responderte. <a href="https://www.ultravox.ai/privacy" target="_blank" rel="noopener">Privacidad de Ultravox</a>.</p>
+      <p id="voice-status" role="status">El micrófono se activará cuando pulses Iniciar conversación.</p>
+      <div class="voice-actions"><button id="voice-start">Iniciar conversación</button><button class="voice-end" id="voice-end" hidden>Terminar</button></div>
+      <p class="voice-transcript" id="voice-transcript"></p>
+      <a href="#solicitud" id="voice-contact">Ir al formulario de contacto →</a>
+    </section>
         </div>
         <figure class="hero-portrait"><img src="assets/hero-mayka.webp" alt="Mayka Centeno en la entrada de su autocaravana, apoyada sobre un columpio de madera" width="1536" height="2048" fetchpriority="high" /><figcaption><strong>Mayka Centeno</strong><span>Creadora y anfitriona de Menopausia Evolutiva 360</span></figcaption></figure>
       </section>
@@ -154,15 +164,6 @@
     </main>
 
     <footer class="site-footer"><div><a class="brand footer-brand" href="#inicio"><span>Menopausia<br />Evolutiva 360</span><small>con Mayka Centeno</small></a><p>Educación, hábitos posibles y comunidad. No sustituye atención sanitaria.</p></div><nav aria-label="Información legal y de comunidad"><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a><a href="codigo-comunidad.html">Código de comunidad</a><a href="derivacion.html">Criterios de derivación</a></nav><p class="footer-note">V2 de revisión · El nombre, responsable legal y proveedores deben validarse antes de activar inscripciones.</p></footer>
-    <button class="voice-launch" id="voice-launch" aria-expanded="false" aria-controls="voice-panel">Habla con el asistente</button>
-    <section class="voice-panel" id="voice-panel" aria-labelledby="voice-title" hidden>
-      <div class="voice-heading"><h2 id="voice-title">¿Hablamos del programa?</h2><button class="voice-close" id="voice-close" aria-label="Cerrar asistente">×</button></div>
-      <p>Pregunta por el contenido, el formato o cómo contactar con Mayka.</p>
-      <p class="voice-meta">Asistente de IA · Prueba de hasta 2 minutos. Al iniciar, tu voz se envía a Ultravox para responderte. <a href="https://www.ultravox.ai/privacy" target="_blank" rel="noopener">Privacidad de Ultravox</a>.</p>
-      <p id="voice-status" role="status">El micrófono se activará cuando pulses Iniciar conversación.</p>
-      <div class="voice-actions"><button id="voice-start">Iniciar conversación</button><button class="voice-end" id="voice-end" hidden>Terminar</button></div>
-      <p class="voice-transcript" id="voice-transcript"></p>
-      <a href="#solicitud" id="voice-contact">Ir al formulario de contacto →</a>
-    </section>
+
   </body>
 </html>
