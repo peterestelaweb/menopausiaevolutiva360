@@ -70,6 +70,20 @@ jobs:
             exit 1
           fi
 
+      - name: Prepare private voice configuration
+        env:
+          ULTRAVOX_API_KEY: ${{ secrets.ULTRAVOX_API_KEY }}
+        run: |
+          python3 - <<'PYCONFIG'
+          import os, base64
+          key = os.environ.get('ULTRAVOX_API_KEY', '')
+          if not key:
+              raise SystemExit('Falta ULTRAVOX_API_KEY')
+          value = base64.b64encode(key.encode()).decode()
+          with open('voice-secret.php', 'w') as f:
+              f.write("<?php\nreturn base64_decode('" + value + "');\n")
+          PYCONFIG
+
       - name: Deploy to captive FTPS root
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

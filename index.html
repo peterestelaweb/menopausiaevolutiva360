@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Menopausia Evolutiva 360 con Mayka Centeno: nueve meses para comprender esta etapa, explorar hábitos posibles y compartir el camino en comunidad." />
     <meta name="theme-color" content="#6b1e32" />
-    <meta name="deployment-id" content="me360-cohorte-v2-review" />
+    <meta name="deployment-id" content="me360-voz-web-v1" />
     <link rel="canonical" href="https://menopausiaevolutiva360.com/" />
     <meta property="og:title" content="Menopausia Evolutiva 360 · Primera edición" />
     <meta property="og:description" content="Nueve meses de educación, hábitos posibles y comunidad moderada, con Mayka Centeno como anfitriona del recorrido." />
@@ -15,6 +15,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css?v=__DEPLOY_VERSION__" />
     <script src="app.js?v=__DEPLOY_VERSION__" defer></script>
+  <link rel="stylesheet" href="voice.css?v=__DEPLOY_VERSION__" />
+    <script src="voice.js?v=__DEPLOY_VERSION__" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -152,5 +154,15 @@
     </main>
 
     <footer class="site-footer"><div><a class="brand footer-brand" href="#inicio"><span>Menopausia<br />Evolutiva 360</span><small>con Mayka Centeno</small></a><p>Educación, hábitos posibles y comunidad. No sustituye atención sanitaria.</p></div><nav aria-label="Información legal y de comunidad"><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a><a href="codigo-comunidad.html">Código de comunidad</a><a href="derivacion.html">Criterios de derivación</a></nav><p class="footer-note">V2 de revisión · El nombre, responsable legal y proveedores deben validarse antes de activar inscripciones.</p></footer>
+    <button class="voice-launch" id="voice-launch" aria-expanded="false" aria-controls="voice-panel">Habla con el asistente</button>
+    <section class="voice-panel" id="voice-panel" aria-labelledby="voice-title" hidden>
+      <div class="voice-heading"><h2 id="voice-title">¿Hablamos del programa?</h2><button class="voice-close" id="voice-close" aria-label="Cerrar asistente">×</button></div>
+      <p>Pregunta por el contenido, el formato o cómo contactar con Mayka.</p>
+      <p class="voice-meta">Asistente de IA · Prueba de hasta 2 minutos. Al iniciar, tu voz se envía a Ultravox para responderte. <a href="https://www.ultravox.ai/privacy" target="_blank" rel="noopener">Privacidad de Ultravox</a>.</p>
+      <p id="voice-status" role="status">El micrófono se activará cuando pulses Iniciar conversación.</p>
+      <div class="voice-actions"><button id="voice-start">Iniciar conversación</button><button class="voice-end" id="voice-end" hidden>Terminar</button></div>
+      <p class="voice-transcript" id="voice-transcript"></p>
+      <a href="#solicitud" id="voice-contact">Ir al formulario de contacto →</a>
+    </section>
   </body>
 </html>

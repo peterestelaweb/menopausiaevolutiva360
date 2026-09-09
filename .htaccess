@@ -16,3 +16,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^ https://menopausiaevolutiva360.com%{REQUEST_URI} [R=301,L]
+
+<Files "voice-secret.php">
+  Require all denied
+</Files>
