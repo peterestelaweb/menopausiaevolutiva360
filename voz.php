@@ -32,7 +32,7 @@ if (($state['day']??'')!==$day) $state=['day'=>$day,'count'=>0,'ips'=>[]];
 foreach ($state['ips'] as $id=>$times) { $state['ips'][$id]=array_values(array_filter($times,fn($t)=>$t>$now-3600)); if (!$state['ips'][$id]) unset($state['ips'][$id]); }
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR']??'unknown',$key);
 $recent=$state['ips'][$ip]??[];
-if ($state['count']>=20 || count($recent)>=3) { flock($handle,LOCK_UN); fclose($handle); reply(429,['error'=>'Hemos alcanzado el límite de conversaciones de prueba. Puedes usar el formulario de contacto.']); }
+if ($state['count']>=20 || count($recent)>=6) { flock($handle,LOCK_UN); fclose($handle); reply(429,['error'=>'Hemos alcanzado el límite de conversaciones de prueba. Puedes usar el formulario de contacto.']); }
 $state['count']++; $recent[]=$now; $state['ips'][$ip]=$recent;
 rewind($handle); $encoded=json_encode($state); $ok=ftruncate($handle,0) && fwrite($handle,$encoded)===strlen($encoded) && fflush($handle);
 flock($handle,LOCK_UN); fclose($handle);
